@@ -1,0 +1,891 @@
+{
+  "info": {
+    "_postman_id": "95d1453f-5500-481c-9d2f-b65edfa336ab",
+    "name": "TMDB",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48434220",
+    "_collection_link": "https://go.postman.co/collection/48434220-95d1453f-5500-481c-9d2f-b65edfa336ab?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "movies details",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "mov_det",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhMTY4YzM2NzM4NzQzZDllOGNjZmYxODUxNDMzMDVmMSIsIm5iZiI6MTc5NjQyOTg4My43NDgsInN1YiI6IjZiMTM1ODNiZmM5NThmNjRhMGVmYjRkOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.7B9upJFKISIZyB-5mr8XlZEjSTU02-B1Hs_bcEMPtWg"
+          },
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/movie_id?language=en-US",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "movie",
+            "movie_id"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "en-US"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\r\n     --url 'https://api.themoviedb.org/3/movie/movie_id?language=en-US' \\\r\n     --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhMTY4YzM2NzM4NzQzZDllOGNjZmYxODUxNDMzMDVmMSIsIm5iZiI6MTc5NjQyOTg4My43NDgsInN1YiI6IjZiMTM1ODNiZmM5NThmNjRhMGVmYjRkOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.7B9upJFKISIZyB-5mr8XlZEjSTU02-B1Hs_bcEMPtWg' \\\r\n     --header 'accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Search Movies by Keyword",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              " pm.test(\"should have a status code of 200\", function () {\r",
+              "    pm.response.to.have.status(200)});\r",
+              "\r",
+              "pm.test(\"Response contains results array\", function () {\r",
+              "    let response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response).to.have.property(\"results\");\r",
+              "    pm.expect(response.results).to.be.an(\"array\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"movie title is similar to query\", function () {\r",
+              "    pm.expect(pm.response.json().results[0].title).to.include(\"Fight Club\");\r",
+              "\r",
+              "});\r",
+              "pm.test(\"response has all property\", function () {\r",
+              "    const movie = pm.response.json().results[0];\r",
+              "    pm.expect(movie).to.have.property(\"id\");\r",
+              "    pm.expect(movie).to.have.property(\"title\");\r",
+              "    pm.expect(movie).to.have.property(\"release_date\");\r",
+              "    pm.expect(movie).to.have.property(\"overview\");\r",
+              "});\r",
+              "pm.test(\"total result greater than 0\",function(){\r",
+              "    const total_results = pm.response.json().total_results;\r",
+              "    pm.expect(total_results).to.be.greaterThan(0);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearToken}}"
+          },
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/search/movie?query=fight club",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "search",
+            "movie"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "fight club"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "search tv show by name",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"the status is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              " pm.test( \"response is full with details\",function(){\r",
+              "     pm.expect(pm.response.json().results[0]).have.to.property(\"id\");\r",
+              "     pm.expect(pm.response.json().results[0]).have.to.property(\"name\");\r",
+              "     pm.expect(pm.response.json().results[0]).have.to.property(\"overview\");\r",
+              "     pm.expect(pm.response.json().results[0]).have.to.property(\"first_air_date\");\r",
+              " })\r",
+              "\r",
+              "\r",
+              "pm.test(\"result is not empty\", function () {\r",
+              "    pm.expect(pm.response.json().results).to.be.an(\"array\").that.is.not.empty} );\r",
+              "\r",
+              "       "
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/search/tv?query=friends",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "search",
+            "tv"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "friends"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get movie details by id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);});\r",
+              "\r",
+              "pm.test(\"movie details is correct\",function(){\r",
+              "     pm.expect(pm.response.json()).have.to.property(\"title\");\r",
+              "     pm.expect(pm.response.json().genres[0]).have.to.property(\"id\");\r",
+              "      pm.expect(pm.response.json()).have.to.property(\"release_date\");\r",
+              "     pm.expect(pm.response.json()).have.to.property(\"runtime\");\r",
+              "});\r",
+              "pm.test(\"generus is not empty and array\",function(){\r",
+              "    pm.expect(pm.response.json().genres).to.be.an('array').that.is.not.empty;\r",
+              "});\r",
+              "pm.test(\"production_companies is not empty\",function(){\r",
+              "    pm.expect(pm.response.json().production_companies).to.be.an('array').that.is.not.empty;\r",
+              "}); \r",
+              "pm.test(\"revenue and budget exist\",function(){\r",
+              "    pm.expect(pm.response.json()).have.to.property(\"budget\");\r",
+              "    pm.expect(pm.response.json()).have.to.property(\"revenue\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/{{movie_id}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "movie",
+            "{{movie_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Movie Credits",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Check if the response status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"the cast and crew is array\",function(){\r",
+              "    pm.expect(pm.response.json().cast).to.be.an('array');\r",
+              "    pm.expect(pm.response.json().crew).to.be.an('array');\r",
+              "});\r",
+              "pm.test(\"the details of cast is true\", function (){\r",
+              "    pm.expect(pm.response.json()).have.to.property(\"id\");\r",
+              "    pm.expect(pm.response.json().cast[0]).have.to.property(\"name\");\r",
+              "    pm.expect(pm.response.json().cast[0]).have.to.property(\"character\");\r",
+              "    pm.expect(pm.response.json().cast[0]).have.to.property(\"order\");\r",
+              "});\r",
+              "pm.test(\"the details of crew is true\", function (){\r",
+              "    pm.expect(pm.response.json()).have.to.property(\"id\");\r",
+              "    pm.expect(pm.response.json().crew[0]).have.to.property(\"name\");\r",
+              "    pm.expect(pm.response.json().crew[0]).have.to.property(\"job\");\r",
+              "    pm.expect(pm.response.json().crew[0]).have.to.property(\"department\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"cast list not empty\",function(){\r",
+              "    pm.expect(pm.response.json().cast.length).to.be.greaterThan(0);\r",
+              "});\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearToken}}"
+          },
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/{{movie_id}}/credits",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "movie",
+            "{{movie_id}}",
+            "credits"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Popular Movies",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200)});\r",
+              "\r",
+              "\r",
+              "pm.test(\"Results contains 20 movies\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response.results).to.have.lengthOf(20);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"page,totalpages and total results is here\",function(){\r",
+              "    pm.expect(pm.response.json()).to.have.property(\"page\");\r",
+              "    pm.expect(pm.response.json()).to.have.property(\"total_pages\");\r",
+              "    pm.expect(pm.response.json()).to.have.property(\"total_results\");\r",
+              "\r",
+              "});\r",
+              "pm.test(\"id,title,vote_average,popularity \",function(){\r",
+              "    pm.expect(pm.response.json().results[0]).to.have.property(\"id\");\r",
+              "    pm.expect(pm.response.json().results[0]).to.have.property(\"title\");\r",
+              "    pm.expect(pm.response.json().results[0]).to.have.property(\"vote_average\");\r",
+              "    pm.expect(pm.response.json().results[0]).to.have.property(\"popularity\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Results are sorted by popularity descending\", function () {\r",
+              "     const results = pm.response.json().results;\r",
+              "    \r",
+              "\r",
+              "    for (let i = 0; i < results.length - 1; i++) {\r",
+              " pm.expect(results[i].popularity).to.be.at.least(results[i + 1].popularity);\r",
+              "    }\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/popular?language=enUS&page=12",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "movie",
+            "popular"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "enUS"
+            },
+            {
+              "key": "page",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get TV Show Details by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200)});\r",
+              "\r",
+              "pm.test(\"name,overview,first_air_date and number_of_seasons is their \",function(){\r",
+              "     pm.expect(pm.response.json()).to.have.property(\"name\");\r",
+              "     pm.expect(pm.response.json()).to.have.property(\"last_air_date\");\r",
+              "     pm.expect(pm.response.json()).to.have.property(\"number_of_seasons\");\r",
+              "});\r",
+              "pm.test(\"generes[] not empty\",function(){\r",
+              "    pm.expect(pm.response.json().genres).to.have.length.above(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"episode_run_time[] is exist\",function(){\r",
+              "    pm.expect(pm.response.json()).to.have.property(\"episode_run_time\");\r",
+              "    pm.expect(pm.response.json().episode_run_time).to.be.an(\"array\");\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"networks[] is exist\", function () {\r",
+              "    pm.expect(pm.response.json()).to.have.property(\"networks\");\r",
+              "    pm.expect(pm.response.json().networks).to.be.an(\"array\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearToken}}"
+          },
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/tv/{{series_id}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "tv",
+            "{{series_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Movie Genres List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"generes is array\", function(){\r",
+              "    pm.expect(pm.response.json().genres).to.be.an('array');\r",
+              "});\r",
+              "\r",
+              " pm.test(\"generes has comedy,drama,action films\",function(){\r",
+              "      const genres = pm.response.json().genres;\r",
+              "    pm.expect(genres[0].name).to.equal(\"Action\");\r",
+              "     pm.expect(genres).to.deep.include({ id: 12, name: \"Adventure\" });\r",
+              "     pm.expect(genres).to.deep.include({ id: 18, name: \"Drama\" });\r",
+              "     pm.expect(genres).to.deep.include({ id: 35, name: \"Comedy\" });\r",
+              "    \r",
+              "     });\r",
+              "\r",
+              "pm.test(\"every genre has id and name\", function () {\r",
+              "    pm.response.json().genres.forEach(function (genre) {\r",
+              "        pm.expect(genre).to.have.property(\"id\");\r",
+              "        pm.expect(genre).to.have.property(\"name\");\r",
+              "    });\r",
+              "});    \r",
+              "pm.test(\"genres list is not empty\", function () {\r",
+              "    pm.expect(pm.response.json().genres).to.be.an('array').that.is.not.empty;\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/genre/movie/list? language=en",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "genre",
+            "movie",
+            "list"
+          ],
+          "query": [
+            {
+              "key": " language",
+              "value": "en"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Movies by Genre",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "const genreId = Number(\r",
+              "    pm.request.url.query.get(\"with_genres\")\r",
+              ");\r",
+              "\r",
+              "pm.test(`All movies contain genre ${genreId}`, function () {\r",
+              "    response.results.forEach((movie) => {\r",
+              "        pm.expect(\r",
+              "            movie.genre_ids,\r",
+              "            `${movie.title} does not contain genre ${genreId}`\r",
+              "        ).to.include(genreId);\r",
+              "    });\r",
+              "});\r",
+              "pm.test(\"page, total_pages and total_results is there \",function(){\r",
+              "    pm.expect(pm.response.json()).to.have.property(\"page\");\r",
+              "    pm.expect(pm.response.json()).to.have.property(\"total_pages\");\r",
+              "    pm.expect(pm.response.json()).to.have.property(\"total_results\");\r",
+              "\r",
+              "});\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/discover/movie?with_genres=18&sort_by=popularity.desc",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "discover",
+            "movie"
+          ],
+          "query": [
+            {
+              "key": "with_genres",
+              "value": "18"
+            },
+            {
+              "key": "sort_by",
+              "value": "popularity.desc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Now Playing Movies",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"Response contains results[] and dates{} object\", function () {\r",
+              "\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response).to.have.property(\"results\");\r",
+              "    pm.expect(response.results).to.be.an(\"array\");\r",
+              "\r",
+              "    pm.expect(response).to.have.property(\"dates\");\r",
+              "    pm.expect(response.dates).to.be.an(\"object\");\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Dates maximum and minimum are valid strings\", function () {\r",
+              "\r",
+              "    const dates = pm.response.json().dates;\r",
+              "\r",
+              "    pm.expect(dates.maximum).to.be.a(\"string\").and.not.empty;\r",
+              "    pm.expect(dates.minimum).to.be.a(\"string\").and.not.empty;\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Each movie contains required fields\", function () {\r",
+              "\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    response.results.forEach((movie) => {\r",
+              "\r",
+              "        pm.expect(movie).to.have.property(\"id\");\r",
+              "        pm.expect(movie).to.have.property(\"title\");\r",
+              "        pm.expect(movie).to.have.property(\"release_date\");\r",
+              "        pm.expect(movie).to.have.property(\"vote_count\");\r",
+              "\r",
+              "    });\r",
+              "\r",
+              "});\r",
+              "   \r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "movie",
+            "now_playing"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "en-US"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Person Details (Actor/Director)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Check if the response status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200)});\r",
+              "\r",
+              " pm.test(\"biography, birthday,place_of_birth  is there\",function(){\r",
+              "    pm.expect(pm.response.json()).have.to.property(\"biography\");\r",
+              "     pm.expect(pm.response.json()).have.to.property(\"birthday\");\r",
+              "     pm.expect(pm.response.json()).have.to.property(\"place_of_birth\");\r",
+              " });   \r",
+              "\r",
+              " pm.test(\"known_for_dep is there and not empty\",function() {\r",
+              "     pm.expect(pm.response.json()).have.to.property(\"known_for_department\");\r",
+              "     pm.expect(pm.response.json().known_for_department).to.not.be.empty;\r",
+              " }) ;\r",
+              "\r",
+              " pm.test(\"validate popularity score is number\",function(){\r",
+              "     pm.expect(pm.response.json()).have.to.property(\"popularity\");\r",
+              "     pm.expect(pm.response.json().popularity).to.be.a('number');\r",
+              " });\r",
+              "\r",
+              "\r",
+              "pm.test(\"also_known_as is array and present\",function(){\r",
+              "    pm.expect(pm.response.json()).have.to.property(\"also_known_as\");\r",
+              "    pm.expect(pm.response.json().also_known_as).to.be.an('array');\r",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/person/{{person_id}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "person",
+            "{{person_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Movie to Watchlist",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response contains success: true\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json.success).to.eql(true);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"status_message confirms the item was add\", function () {\r",
+              "    const resp = pm.response.json();\r",
+              "    pm.expect(resp.status_message).to.eql(\"The item/record was updated successfully.\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "packages": {},
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "content-type": true
+        }
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhMTY4YzM2NzM4NzQzZDllOGNjZmYxODUxNDMzMDVmMSIsIm5iZiI6MTc5NjQyOTg4My43NDgsInN1YiI6IjZiMTM1ODNiZmM5NThmNjRhMGVmYjRkOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.7B9upJFKISIZyB-5mr8XlZEjSTU02-B1Hs_bcEMPtWg"
+          },
+          {
+            "key": "accept",
+            "value": "application/json"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "\n{\n  \"media_type\": \"movie\",\n  \"media_id\": 550,\n  \"watchlist\": true\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.themoviedb.org/3/account/{{accountId}}/watchlist",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "account",
+            "{{accountId}}",
+            "watchlist"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Movie to Watchlist",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseurl",
+      "value": ""
+    },
+    {
+      "key": "bearToken",
+      "value": "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhMTY4YzM2NzM4NzQzZDllOGNjZmYxODUxNDMzMDVmMSIsIm5iZiI6MTc5NjQyOTg4My43NDgsInN1YiI6IjZiMTM1ODNiZmM5NThmNjRhMGVmYjRkOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.7B9upJFKISIZyB-5mr8XlZEjSTU02-B1Hs_bcEMPtWg"
+    },
+    {
+      "key": "accountId",
+      "value": ""
+    },
+    {
+      "key": "movie_id",
+      "value": ""
+    },
+    {
+      "key": "series_id",
+      "value": ""
+    },
+    {
+      "key": "person_id",
+      "value": ""
+    },
+    {
+      "value": ""
+    }
+  ]
+}
